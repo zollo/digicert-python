@@ -32,17 +32,24 @@ Requires Python 3.12 or 3.13.
 ```python
 from digicert import CertCentralClient
 
-with CertCentralClient(api_key="...") as cc:          # or set DIGICERT_CERTCENTRAL_API_KEY
+with CertCentralClient(api_key="...") as cc:  # or set DIGICERT_CERTCENTRAL_API_KEY
     # every issued order, across all pages
     for order in cc.orders.iter(filters={"status": "issued"}, sort="-date_created"):
         print(order["id"], order["certificate"]["common_name"])
 
     # order an OV certificate
-    order = cc.orders.create("ssl_basic", {
-        "certificate": {"common_name": "example.com", "csr": csr_pem, "signature_hash": "sha256"},
-        "organization": {"id": 123456},
-        "order_validity": {"years": 1},
-    })
+    order = cc.orders.create(
+        "ssl_basic",
+        {
+            "certificate": {
+                "common_name": "example.com",
+                "csr": csr_pem,
+                "signature_hash": "sha256",
+            },
+            "organization": {"id": 123456},
+            "order_validity": {"years": 1},
+        },
+    )
 
     # download it once issued
     pem = cc.certificates.download(order["certificate_id"], "pem_all")
@@ -53,7 +60,7 @@ with CertCentralClient(api_key="...") as cc:          # or set DIGICERT_CERTCENT
 ```python
 from digicert import PrivateCAClient
 
-with PrivateCAClient(api_key="...") as pca:            # or DIGICERT_PRIVATE_CA_API_KEY
+with PrivateCAClient(api_key="...") as pca:  # or DIGICERT_PRIVATE_CA_API_KEY
     for ca in pca.cas.iter():
         print(ca["id"], ca["name"])
 
@@ -71,16 +78,18 @@ with PrivateCAClient(api_key="...") as pca:            # or DIGICERT_PRIVATE_CA_
 ```python
 from digicert import TrustLifecycleClient
 
-with TrustLifecycleClient(api_key="...") as tlm:       # or DIGICERT_TLM_API_KEY
+with TrustLifecycleClient(api_key="...") as tlm:  # or DIGICERT_TLM_API_KEY
     for cert in tlm.certificates.iter(status="issued", sort="valid_to"):
         print(cert["common_name"], cert["valid_to"])
 
-    issued = tlm.certificates.issue({
-        "profile": {"id": "<profile-id>"},
-        "seat": {"seat_id": "web01.example.com"},
-        "csr": csr_pem,
-        "attributes": {"subject": {"common_name": "web01.example.com"}},
-    })
+    issued = tlm.certificates.issue(
+        {
+            "profile": {"id": "<profile-id>"},
+            "seat": {"seat_id": "web01.example.com"},
+            "csr": csr_pem,
+            "attributes": {"subject": {"common_name": "web01.example.com"}},
+        }
+    )
     tlm.certificates.revoke(issued["serial_number"], "key_compromise")
 ```
 
@@ -127,7 +136,7 @@ from digicert import APIError, NotFoundError, RateLimitError
 try:
     cc.orders.get(1)
 except NotFoundError as e:
-    print(e.status_code, e.errors)   # [{'code': 'not_found|order', 'message': '...'}]
+    print(e.status_code, e.errors)  # [{'code': 'not_found|order', 'message': '...'}]
 except APIError as e:
     print(e.status_code, e.message, e.request_id)
 ```
