@@ -31,6 +31,9 @@ jobs:
 
   commits:
     name: Commit messages
+    # Dependency bots write their own commit messages; their PRs are squash-merged
+    # under the PR title, which the job above already checks.
+    if: ${{ !contains(fromJSON('["dependabot[bot]", "renovate[bot]"]'), github.event.pull_request.user.login) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
