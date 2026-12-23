@@ -3,5 +3,12 @@
   "extends": [
     "config:recommended"
   ],
-  "semanticCommits": "enabled"
+  "semanticCommits": "enabled",
+  "packageRules": [
+    {
+      "description": "Keep the local dev Python on a version the SDK supports (3.12/3.13)",
+      "matchManagers": ["pyenv"],
+      "allowedVersions": "<=3.13"
+    }
+  ]
 }
