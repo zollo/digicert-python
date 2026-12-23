@@ -18,10 +18,13 @@ transient errors, a typed exception hierarchy, and iterators that page through r
 ## Install
 
 ```bash
-pip install digicert-python
+pip install "digicert-python @ git+https://github.com/zollo/digicert-python"
 # or
-uv add digicert-python
+uv add "digicert-python @ git+https://github.com/zollo/digicert-python"
 ```
+
+The package isn't on PyPI yet; wheels are attached to each
+[GitHub release](https://github.com/zollo/digicert-python/releases).
 
 Requires Python 3.12 or 3.13.
 
@@ -178,8 +181,13 @@ Versions follow [Semantic Versioning](https://semver.org/) and are cut by
 [release-please](https://github.com/googleapis/release-please): merging to `main` opens or
 updates a release PR from the Conventional Commit history (`fix:` → patch, `feat:` → minor,
 `feat!:`/`BREAKING CHANGE:` → major; while on 0.x, breaking changes bump the minor).
-Merging that PR tags the release, updates `CHANGELOG.md`, attaches the wheel and sdist to
-the GitHub release and publishes to PyPI via trusted publishing.
+Merging that PR tags the release, updates `CHANGELOG.md` and attaches the wheel and sdist to
+the GitHub release. Publishing to PyPI is currently turned off; install from a GitHub release
+or straight from the repository:
+
+```bash
+pip install "digicert-python @ git+https://github.com/zollo/digicert-python@v0.1.0"
+```
 
 ## License
 
